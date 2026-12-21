@@ -18,9 +18,7 @@ st.set_page_config(
 st.title("🌶️ Deteksi Penyakit Daun Cabai")
 
 st.caption(
-    "Fokus utama: daun cabai. Daun tomat dan kentang akan dikenali "
-    "sebagai BUKAN cabai. Foto satu daun dengan latar polos dan "
-    "cahaya cukup untuk hasil terbaik."
+    "Foto satu daun dengan latar polos dan cahaya cukup untuk hasil terbaik."
 )
 
 
@@ -166,17 +164,17 @@ def get_jenis_dan_pesan(result):
     tanaman, kondisi = label.split(" - ", 1)
 
     if tanaman == "Cabai":
-        return "cabai", f"Ini daun cabai, kondisi: {kondisi.lower()}."
+        return "cabai", f"Daun Cabai, kondisi: {kondisi.lower()}."
 
     if tanaman == "Tomat" and kondisi == "TYLCV":
         return "bukan_cabai", (
-            "Ini bukan daun cabai, daun terdeteksi "
-            "sebagai tomat sakit (TYLCV)."
+            "Ini Bukan Daun Cabai, Daun Terdeteksi "
+            "Sebagai TYLCV."
         )
 
     return "bukan_cabai", (
-        f"Ini bukan daun cabai, daun terdeteksi "
-        f"sebagai {tanaman.lower()} {kondisi.lower()}."
+        f"Ini Bukan Daun Cabai, Daun Terdeteksi "
+        f"Sebagai {tanaman.lower()} {kondisi.lower()}."
     )
 
 
